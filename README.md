@@ -76,6 +76,6 @@ Files are in the [Releases tab](https://github.com/NotItsMe/neural-codes-96/rele
 
 
 ## How this was made
-AI tools (mostly Anthropic's Claude, bit of Google's Gemini) helped me set up this repo as well as ran the searches that found the drawings. It helped with coming up with proofs for proving the 11 codes non-convex. I decided what results got tested and when a result was fully done, as well as checked every proof myself. I also designed the look of the 3D viewer and wrote all of the published text in this repo.
+AI tools (mostly Anthropic's Claude, bit of Google's Gemini) helped me set up this repo as well as ran the searches that found the drawings. It helped with coming up with proofs for proving the 11 codes non-convex. I decided what results got tested and when a result was fully done, as well as checked every proof myself. I also designed the look of the 3D viewer and wrote the README myself.
 
 Zaid Mohammed
