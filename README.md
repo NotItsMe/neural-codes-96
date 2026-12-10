@@ -13,8 +13,8 @@ In 2025, Ahmed, Crepeau, Flores, Isekenegbe, Perez and Shiu pointed to 96 small 
 | Result | Codes | Visual |
 |---|---|---|
 | Convex, drawn flat in the plane | 63 | explicit polygons (rectangles, octagons, or 16-sided polygons) |
-| Convex, needs exactly 3D | 19 | not drawable in the plane (proof below) + explicit 3D polytopes |
-| Convex in 3D, plane still open | 2 (C5-011, C5-067) | explicit 3D polytopes |
+| Convex, needs exactly 3D | 18 | not drawable in the plane (proof below) + explicit 3D polytopes |
+| Convex in 3D, plane still open | 3 (C5-011, C5-067, C5-068) | explicit 3D polytopes |
 | Convex, needs exactly 4D | 1 | C5-086, explicit 4D polytopes (proof below) |
 | Not convex | 11 | C5-044, 047, 050: first shown by P. Prabhakar (2026), reproduced here. C5-013, 033, 053, 072, 076, 085, 087, 095 are new findings, with proofs in [docs/proofs.md](docs/proofs.md) |
 
@@ -26,7 +26,7 @@ Each drawing is a certificate, and every region is written as a list of inequali
 
 ### Codes needing 3D
 
-There are 19 codes with 3 regions which only overlap inside a shared codeword region, known as sunflowers. All the other parts of the code force the triangle to avoid that shared part. By the sunflower theorem ([arXiv:1810.03741](https://arxiv.org/abs/1810.03741), Cor. 2.1), this can't occur in the plane because a triangle with one corner in each of the three such regions in the plane must contain a point of the shared part. All 19 of these codes have a 3D drawing, which makes 3 its exact minimum dimension, the same behavior Jeffs found for his code T3.
+There are 18 codes with 3 regions which only overlap inside a shared codeword region, known as sunflowers. All the other parts of the code force the triangle to avoid that shared part. By the sunflower theorem ([arXiv:1810.03741](https://arxiv.org/abs/1810.03741), Cor. 2.1), this can't occur in the plane because a triangle with one corner in each of the three such regions in the plane must contain a point of the shared part. All 18 of these codes have a 3D drawing, which makes 3 its exact minimum dimension, the same behavior Jeffs found for his code T3.
 
 ### C5-086 needs exactly 4D
 
@@ -71,7 +71,7 @@ The checker goes through every set of neurons with exact rational arithmetic and
 
 ## What's left
 
-All 96 codes have been finalised; 85 are convex and 11 are non-convex. What's left is the question of whether C5-011 and C5-067 can be drawn in the plane (2D). C5-086 needs exactly 4D (December 2026). The sunflower check finds no obstruction for C5-011 or C5-067.
+All 96 codes have been finalised; 85 are convex and 11 are non-convex. What's left is the question of whether C5-011, C5-067 and C5-068 can be drawn in the plane (2D). C5-086 needs exactly 4D (December 2026). The sunflower check finds no obstruction for C5-011, C5-067 or C5-068. (C5-068 was listed as needing 3D until December 2026, but its sunflower argument was incomplete.)
 
 ## Fingerprints
 - Nov 7, 2026 results fingerprint (78 convex, 3 non-convex): `sha256 3bce792c2f3a20317ebd07bfb4aa7b0a29128851686689bd8930d6ba9c699c5f`

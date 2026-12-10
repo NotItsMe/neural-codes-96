@@ -276,4 +276,4 @@ C5-086 has codewords ∅, 2, 5, 6, 12, 14, 23, 25, 26, 56, 123, 124, 145, 146, 1
 - *Points.* The codewords 123, 1245, 1246 and 1456 give points p_1 ∈ P_1, …, p_4 ∈ P_4, all in U_1. Since U_1 is convex, conv{p_1, …, p_4} ⊆ U_1.
 - *Contradiction.* No codeword contains 12356, so U_1 ∩ U_2356 = ∅ and the hull misses the center. With four petals and d ≤ 3, this contradicts Jeffs' corollary. ∎
 
-With the exact 4D drawing in `data/certificates/C5-086_4D.json`, C5-086 needs exactly four dimensions. The argument uses openness, so the closed case in 3D is still open. Zvi Rosen suggested the sunflower paper for this question. `checker/sunflower.py` checks these conditions from the codewords; run on all 96 codes, it finds no obstruction of this form for C5-011 or C5-067.
+With the exact 4D drawing in `data/certificates/C5-086_4D.json`, C5-086 needs exactly four dimensions. The argument uses openness, so the closed case in 3D is still open. Zvi Rosen suggested the sunflower paper for this question. `checker/sunflower.py` checks these conditions from the codewords; run on all 96 codes, it finds no obstruction of this form for C5-011, C5-067 or C5-068.
