@@ -261,3 +261,19 @@ Notation: for x ∈ cl U, the cone T_U(x) = {v : x + εv ∈ U for some ε > 0} 
    - Since K2 ⊂ K3 holds in R³ (both are l-invariant), p − x0 ∈ K3. So x0 + ε(p − x0) ∈ U1∩U2∩U3, contradicting (e). ∎
 
 Both arguments were also turned into abstract rules (`checker/notch.py`) and run on all 96 codes under every choice of roles: they fire on these two codes and on codes already known to be non-convex, and never on any of the 85 codes with drawings.
+
+## 7. C5-086 needs exactly four dimensions (open case)
+
+C5-086 has codewords ∅, 2, 5, 6, 12, 14, 23, 25, 26, 56, 123, 124, 145, 146, 1245, 1246, 1456, 2356.
+
+**Outside result.** Jeffs, *Sunflowers of convex open sets* (arXiv:1810.03741), Corollary 2.1: if U_1, …, U_n are convex open sets in R^d, every pairwise intersection U_i ∩ U_j equals the same nonempty set U (the center), n ≥ d + 1, and p_i ∈ U_i, then conv{p_1, …, p_n} meets U.
+
+**Claim.** C5-086 has no open convex realization in R^d for d ≤ 3.
+
+**Proof.** Suppose U_1, …, U_6 is an open convex realization in R^d with d ≤ 3. Take the four petals P_1 = U_3, P_2 = U_25, P_3 = U_26, P_4 = U_56. Each is open and convex.
+
+- *Sunflower.* A point in two of the petals has a codeword containing one of 235, 236, 356 or 256. The only such codeword is 2356, so every pairwise intersection of petals is U_2356, which is nonempty because 2356 is a codeword.
+- *Points.* The codewords 123, 1245, 1246 and 1456 give points p_1 ∈ P_1, …, p_4 ∈ P_4, all in U_1. Since U_1 is convex, conv{p_1, …, p_4} ⊆ U_1.
+- *Contradiction.* No codeword contains 12356, so U_1 ∩ U_2356 = ∅ and the hull misses the center. With four petals and d ≤ 3, this contradicts Jeffs' corollary. ∎
+
+With the exact 4D drawing in `data/certificates/C5-086_4D.json`, C5-086 needs exactly four dimensions. The argument uses openness, so the closed case in 3D is still open. Zvi Rosen suggested the sunflower paper for this question. `checker/sunflower.py` checks these conditions from the codewords; run on all 96 codes, it finds no obstruction of this form for C5-011 or C5-067.

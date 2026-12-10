@@ -15,7 +15,7 @@ In 2025, Ahmed, Crepeau, Flores, Isekenegbe, Perez and Shiu pointed to 96 small 
 | Convex, drawn flat in the plane | 63 | explicit polygons (rectangles, octagons, or 16-sided polygons) |
 | Convex, needs exactly 3D | 19 | not drawable in the plane (proof below) + explicit 3D polytopes |
 | Convex in 3D, plane still open | 2 (C5-011, C5-067) | explicit 3D polytopes |
-| Convex in 4D (3D open) | 1 | C5-086, explicit 4D polytopes |
+| Convex, needs exactly 4D | 1 | C5-086, explicit 4D polytopes (proof below) |
 | Not convex | 11 | C5-044, 047, 050: first shown by P. Prabhakar (2026), reproduced here. C5-013, 033, 053, 072, 076, 085, 087, 095 are new findings, with proofs in [docs/proofs.md](docs/proofs.md) |
 
 All 10 codes printed in Appendix A.1 of the wheels paper have been settled (9 convex in the plane or in 3D, plus C5-011).
@@ -27,6 +27,10 @@ Each drawing is a certificate, and every region is written as a list of inequali
 ### Codes needing 3D
 
 There are 19 codes with 3 regions which only overlap inside a shared codeword region, known as sunflowers. All the other parts of the code force the triangle to avoid that shared part. By the sunflower theorem ([arXiv:1810.03741](https://arxiv.org/abs/1810.03741), Cor. 2.1), this can't occur in the plane because a triangle with one corner in each of the three such regions in the plane must contain a point of the shared part. All 19 of these codes have a 3D drawing, which makes 3 its exact minimum dimension, the same behavior Jeffs found for his code T3.
+
+### C5-086 needs exactly 4D
+
+The same theorem with four petals shows C5-086 cannot be drawn with open convex sets in 3D or lower: regions 3, 25, 26 and 56 only overlap inside 2356, the codewords 123, 1245, 1246 and 1456 give a point in each of them inside region 1, and region 1 never meets 2356. Together with the 4D drawing, its exact minimum dimension is 4. Thanks to Zvi Rosen for pointing me to the sunflower paper. This is for open sets only; whether C5-086 has a closed convex drawing in 3D is still open. `python3 checker/sunflower.py C5-086` checks the conditions.
 
 ### Non-convex
 
@@ -61,12 +65,13 @@ The checker goes through every set of neurons with exact rational arithmetic and
 - `data/certificates/`: one drawing per convex code (`C5-xxx.json` octagons or rectangles in the plane, `_D8` 16-sided polygons, `_3D` polytopes, `_4D` polytopes)
 - `checker/verify.py`: exact checker 
 - `checker/nonconvex.py` (with `rim.py`, `sixrole.py`, `ffd.py`, `notch.py`): all the non-convexity rules
+- `checker/sunflower.py`: sunflower lower bounds on the dimension
 - `docs/proofs.md`: has the full proofs of the new results
 - `docs/`: the interactive viewer
 
 ## What's left
 
-All 96 codes have been finalised; 85 are convex and 11 are non-convex. What's left is the question of whether C5-011 and C5-067 can be drawn in the plane (2D) and whether C5-086 can be drawn in 3D or whether its minimal dimension is 4D.
+All 96 codes have been finalised; 85 are convex and 11 are non-convex. What's left is the question of whether C5-011 and C5-067 can be drawn in the plane (2D). C5-086 needs exactly 4D (December 2026). The sunflower check finds no obstruction for C5-011 or C5-067.
 
 ## Fingerprints
 - Nov 7, 2026 results fingerprint (78 convex, 3 non-convex): `sha256 3bce792c2f3a20317ebd07bfb4aa7b0a29128851686689bd8930d6ba9c699c5f`
